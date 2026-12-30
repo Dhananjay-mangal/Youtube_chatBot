@@ -23,7 +23,7 @@ def fetch_transcript(video_id):
 
     transcript_list = youtube.fetch(
         video_id,
-        languages=["en"]
+        languages=["en","hi"]
     )
 
     transcript = " ".join(

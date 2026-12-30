@@ -59,17 +59,17 @@ for message in st.session_state.messages:
 # Chat input
 if st.session_state.chain is not None:
 
-    question = st.chat_input("Ask something about the video...")
+    query = st.chat_input("Ask something about the video...")
 
-    if question:
+    if query:
 
         st.session_state.messages.append({
             "role": "user",
-            "content": question
+            "content": query
         })
 
         with st.chat_message("user"):
-            st.markdown(question)
+            st.markdown(query)
 
         # Prepare conversation history
         history = "\n".join(
@@ -82,7 +82,7 @@ if st.session_state.chain is not None:
             with st.spinner("Thinking..."):
 
                 answer = st.session_state.chain.invoke({
-                    "question": question,
+                    "query": query,
                     "chat_history": history
                 })
 

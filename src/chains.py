@@ -43,7 +43,7 @@ def create_chain(retriever):
             {chat_history}
 
             Current question:
-            {question}
+            {query}
             """
         )
     ])

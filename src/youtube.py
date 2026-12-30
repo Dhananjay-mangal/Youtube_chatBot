@@ -30,6 +30,10 @@ def fetch_transcript(video_id):
         snippet.text for snippet in transcript_list
     )
 
+    transcript = transcript.encode(
+        "utf-8", errors="ignore"
+    ).decode("utf-8")
+
     return transcript
 
 

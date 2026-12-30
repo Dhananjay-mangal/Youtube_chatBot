@@ -29,10 +29,10 @@ def create_vectorStore(transcript):
 
 def create_retriever(vectorStore):
 
-    retriver = vectorStore.as_retriever(
+    retreiver = vectorStore.as_retriever(
         search_type="similarity",
         search_kwargs={"k":4}
     )
 
-    return retriver
+    return retreiver
 

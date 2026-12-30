@@ -12,7 +12,7 @@ def create_vectorStore(transcript):
         chunk_overlap=150
     )
 
-    chunks = splitter.split_documents(document)
+    chunks = splitter.split_documents([document])
 
     embeddings = OllamaEmbeddings(
         model="nomic-embed-text"

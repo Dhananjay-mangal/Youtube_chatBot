@@ -1,9 +1,9 @@
 langchain
-langchain-openai
+langchain-core
 langchain-community
+langchain-ollama
 langchain-text-splitters
 youtube-transcript-api
 faiss-cpu
 streamlit
-python-dotenv
-tiktoken
+python-dotenv

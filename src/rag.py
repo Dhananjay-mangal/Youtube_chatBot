@@ -3,7 +3,10 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_ollama import OllamaEmbeddings
 from langchain_core.documents import Document
 
+
 def create_vectorStore(transcript):
+    if not transcript or not transcript.strip():
+        raise ValueError("Transcript cannot be empty.")
 
     document = Document(page_content=transcript)
 
@@ -26,13 +29,11 @@ def create_vectorStore(transcript):
     return vectorStore
 
 
-
 def create_retriever(vectorStore):
 
-    retreiver = vectorStore.as_retriever(
+    retriever = vectorStore.as_retriever(
         search_type="similarity",
-        search_kwargs={"k":4}
+        search_kwargs={"k": 4}
     )
 
-    return retreiver
-
+    return retriever

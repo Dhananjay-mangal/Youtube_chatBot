@@ -16,82 +16,81 @@ st.set_page_config(
 st.title("🎬 YouTube Chatbot")
 st.write("Paste a YouTube URL and start chatting with the video.")
 
-# Initialize session state
 if "chain" not in st.session_state:
     st.session_state.chain = None
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# YouTube URL input
 url = st.text_input("Enter YouTube URL")
 
 if st.button("Process Video"):
 
-    try:
-        with st.spinner("Processing video..."):
+    if not url.strip():
+        st.warning("Please enter a YouTube URL.")
+    else:
+        try:
+            with st.spinner("Processing video..."):
 
-            video_id = extract_video_id(url)
+                video_id = extract_video_id(url)
 
-            transcript = fetch_transcript(video_id)
+                transcript = fetch_transcript(video_id)
 
-            vector_store = create_vectorStore(transcript)
+                vector_store = create_vectorStore(transcript)
 
-            retriever = create_retriever(vector_store)
+                retriever = create_retriever(vector_store)
 
-            st.session_state.chain = create_chain(retriever)
+                st.session_state.chain = create_chain(retriever)
 
-            st.session_state.messages = []
+                st.session_state.messages = []
 
-        st.success("Video processed successfully!")
+            st.success("Video processed successfully!")
 
-    except Exception as e:
-        st.error(f"Error: {str(e)}")
+        except Exception as e:
+            st.error(f"Error: {str(e)}")
 
 
-# Display previous messages
 for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
 
-# Chat input
 if st.session_state.chain is not None:
 
     query = st.chat_input("Ask something about the video...")
 
     if query:
 
-        st.session_state.messages.append({
-            "role": "user",
-            "content": query
-        })
-
         with st.chat_message("user"):
             st.markdown(query)
 
-        # Prepare conversation history
         history = "\n".join(
             f"{msg['role']}: {msg['content']}"
-            for msg in st.session_state.messages[:-1]
+            for msg in st.session_state.messages
         )
 
         with st.chat_message("assistant"):
+            try:
+                with st.spinner("Thinking..."):
 
-            with st.spinner("Thinking..."):
+                    answer = st.session_state.chain.invoke({
+                        "query": query,
+                        "chat_history": history
+                    })
 
-                answer = st.session_state.chain.invoke({
-                    "query": query,
-                    "chat_history": history
+                    st.markdown(answer)
+
+                st.session_state.messages.append({
+                    "role": "user",
+                    "content": query
                 })
-
-                st.markdown(answer)
-
-        st.session_state.messages.append({
-            "role": "assistant",
-            "content": answer
-        })
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": answer
+                })
+            except Exception as e:
+                st.error(f"Error: {str(e)}")
 
 else:
     st.info("Process a YouTube video before asking questions.")

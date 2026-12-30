@@ -35,7 +35,7 @@ if st.button("Process Video"):
 
             transcript = fetch_transcript(video_id)
 
-            vector_store = create_vector_store(transcript)
+            vector_store = create_vectorStore(transcript)
 
             retriever = create_retriever(vector_store)
 

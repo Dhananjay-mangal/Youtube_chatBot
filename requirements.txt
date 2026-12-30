@@ -6,4 +6,4 @@ langchain-text-splitters
 youtube-transcript-api
 faiss-cpu
 streamlit
-python-dotenv
+python-dotenv
